@@ -1,0 +1,27 @@
+# Render Deployment Configuration — MLS Generator
+# Docs: https://render.com/docs/yaml-spec
+#
+# To deploy:
+#   1. Push this repo to GitHub/GitLab
+#   2. Go to https://dashboard.render.com/select-repo
+#   3. Render will auto-detect this file
+#   4. Add your LLM provider env vars in the Render dashboard
+#   5. Deploy!
+
+services:
+  - type: web
+    name: mls-generator
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: LLM_PROVIDER
+        value: openai
+      - key: OPENAI_API_KEY
+        sync: false  # Set this manually in Render dashboard
+      - key: OPENAI_MODEL
+        value: gpt-3.5-turbo
+      - key: PORT
+        value: 10000  # Render uses port 10000 internally
